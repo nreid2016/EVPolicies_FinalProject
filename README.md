@@ -25,6 +25,28 @@ This prototype demonstrates one reviewable vertical slice: a student submits a s
 - Improper parking
 - Unavailable storage
 
+## Setup
+
+The prototype uses Python 3 and the standard library; no third-party package is required to run the application or tests. From a fresh clone:
+
+```bash
+git clone <repository-url>
+cd EVPolicies_FinalProject
+python3 --version
+```
+
+Python 3.10 or newer is recommended because the code uses modern type annotations.
+
+## Configuration
+
+The current prototype runs offline and requires no API key, database, or external service. `.env.example` documents the reserved local configuration values. Copy it only if local configuration is needed:
+
+```bash
+cp .env.example .env
+```
+
+Do not commit secrets, private student information, real serial numbers, or photographs.
+
 ## Run the demonstration
 
 ```bash
@@ -57,4 +79,6 @@ The project is based on the current requirements baseline and public sources lis
 - `app.py` — reproducible command-line demonstration
 - `tests/test_ev_policies.py` — normal, urgent, correction, and boundary tests
 - `diagrams/vertical-slice.mmd` — architecture/behavior diagram source
-- `report/` — final report source and generated artifact when completed
+- `Final_Project_Report.md` and `Final_Project_Report.pdf` — final report source and PDF
+- `Final_Project_Outtakes.md` and `Final_Project_Outtakes.pdf` — separated outtakes material
+- `LICENSE`, `CONTRIBUTING.md`, `.env.example`, `.gitignore` — repository support files
