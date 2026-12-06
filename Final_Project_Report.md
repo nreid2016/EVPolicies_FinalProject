@@ -4,7 +4,7 @@ Author: Nas Reid (nreid2016@fau.edu)
 
 
 
-2. Problem Scenario
+1. Problem Scenario
 
 Operating context
 
@@ -32,13 +32,13 @@ Accessibility staff or users — identify blocked accessible routes and access i
 
 Campus Safety — reviews charging or fire-safety concerns and determines the appropriate safety response.
 
-2.1 Proof of Demand
+1.1 Proof of Demand
 
 The available initial evidence is a 2025 UPress report describing FAU students’ concerns about being required to store electric devices outside, including theft risk, water damage, limited storage, and damaged chargers. This supports investigating the problem, but it is not a formal interview or institutional measurement. I have not claimed that the article represents every student or proves the size of the problem.
 
 The next discovery step is a permission-based conversation with one or two FAU students who own these devices and, if possible, a representative from housing, parking, facilities, or campus safety. Questions would focus on the actual reporting path, missing information, ownership of the next action, and the difference between routine reports and urgent safety concerns. Private statements, names, device identifiers, and images would not be placed in a public repository without permission.
 
-3. Scenario Reference Diagram
+2. Scenario Reference Diagram
 
 [Diagram: Scenario Reference Workflow]
 
@@ -46,9 +46,9 @@ A student or policy question starts the workflow. The system uses official polic
 
 The control boundary is intentional: AI proposes; authorized people decide. The workflow does not automatically contact police, certify a battery as safe, identify a suspect, approve a policy exception, or promise that storage capacity is available.
 
-4. Requirement Analysis
+3. Requirement Analysis
 
-4.1 Functional Requirements and Validation Questions
+3.1 Functional Requirements and Validation Questions
 
 FR-01 — The system shall let a student select a device type, enter a campus or residence-hall location, describe the concern, and submit a report.
 Validation: Can a student create a complete sample report for an e-bike, e-scooter, or electric unicycle?
@@ -98,7 +98,7 @@ FR-12 — The system shall provide a staff summary containing device, location, 
 Validation: Can a reviewer determine what happened, where, what is missing, who should review, and what happens next?
 Expected evidence: A reviewer can use the summary to take the next administrative step without relying on hidden AI output.
 
-5. Non-Functional Requirements
+4. Non-Functional Requirements
 
 NFR-01 — Privacy: Prototype data shall be sample, public, or explicitly authorized. No private contact information, real serial number, or photo shall be placed in a public repository without permission.
 
@@ -128,7 +128,7 @@ NFR-13 — Official guidance availability: If an official source cannot be reach
 
 NFR-14 — Separation of responsibilities: Crime, emergency, accessibility, and battery-safety reports shall remain distinguishable from routine parking or storage complaints.
 
-6. Solution Architecture Diagram
+5. Solution Architecture Diagram
 
 [Diagram: Solution Architecture]
 
@@ -136,7 +136,7 @@ Primary architecture: human-in-the-loop workflow architecture. Supporting patter
 
 The main components are Student Guidance and Intake, Policy and Location Registry, Report and Evidence Store, AI Assistance Service, Review and Routing Workspace, Status and Notification Service, Audit Log, and Urgent Escalation Control. External dependencies are official FAU policy pages and human-owned queues or contact channels. Arrows show information movement; control points show where the system must stop and wait for an authorized person.
 
-7. Solution Design
+6. Solution Design
 
 Architecture responsibilities and interfaces
 
@@ -189,9 +189,9 @@ Architecture alternatives considered
 
 A fully autonomous agent was rejected because it would make it too easy for an unverified classification to become an official action. A simple FAQ chatbot was rejected because it would not preserve incident evidence, review status, corrections, routing, or outcomes. A centralized enterprise platform was outside the bounded prototype scope and would require access to real campus records that are not available. The selected workflow architecture provides enough structure for the Final Project without pretending to solve every campus mobility problem.
 
-8. Implementation Guidelines
+7. Implementation Guidelines
 
-8.1 Recommended implementation order
+7.1 Recommended implementation order
 
 1. Create sample data and define the report, source, candidate, review, status, and audit structures.
 2. Build the student guidance and intake form with clear unknown values and privacy warnings.
@@ -204,15 +204,15 @@ A fully autonomous agent was rejected because it would make it too easy for an u
 9. Test the vertical slice with storage, theft, unsafe charging, and blocked-access examples.
 10. Document limitations and prepare a demonstration that shows both a normal report and a rejected or corrected AI candidate.
 
-8.2 Implementation Process
+7.2 Implementation Process
 
 Implementation followed a vertical-slice order: define sample report and audit structures; build intake and persistence; add bounded candidate assistance; add the human review and routing gate; add urgent flags and prohibited-action boundaries; write tests for normal and exception paths; then document setup, limitations, and evidence. The implementation uses deterministic sample logic so the behavior is inspectable and reproducible without an external model or secret credential.
 
-8.3 Validation Evidence
+7.3 Validation Evidence
 
 The verified local commands are `python3 -m unittest discover -s tests -v` and `python3 app.py`. The test suite contains four passing tests covering human review before routing, preservation of an original candidate after correction, urgent charging review, and the absence of an automatic route before candidate processing. The demonstration shows a sample storage report moving from saved intake to candidate output, human review, approved routing, and audit history. It then shows an urgent charging report receiving an urgent human-review flag without a committed route. It also displays the explicit boundaries against police contact, battery certification, and storage-capacity guarantees.
 
-8.4 Validation priorities and evidence
+7.4 Validation priorities and evidence
 
 The first priority is the human-review control: a candidate must not become an official route without reviewer action. The next priorities are preservation of the original report, correct handling of missing information, urgent escalation without automated conclusions, source traceability, and failure recovery. Evidence should include screenshots or logs of sample submissions, candidate output, reviewer correction, status transitions, audit history, negative tests for prohibited actions, and a source-verification example.
 
@@ -225,11 +225,11 @@ The Final Project prototype should test at least these cases:
 - AI failure: preserved report and manual-review path.
 - Incorrect AI candidate: reviewer correction preserved alongside the original candidate.
 
-8.3 AI-assisted development boundaries
+7.5 AI-assisted development boundaries
 
 AI may help draft code, schemas, test cases, interface text, and documentation. Every generated change must be reviewed against the requirements and tested with sample data. AI must not be treated as a source of official FAU policy, legal advice, emergency instructions, or battery-safety certification. The developer remains responsible for choosing the architecture, checking source links, reviewing code, rejecting unsafe suggestions, and recording what was changed or verified.
 
-8.4 Requirements traceability and handoff
+7.6 Requirements traceability and handoff
 
 FR-01 through FR-04 map to Student Guidance and Intake, Policy and Location Registry, and Report and Evidence Store. FR-05 and FR-06 map to AI Assistance Service and Review and Routing Workspace. FR-07 and FR-09 map to Review and Routing Workspace and Status Service. FR-08 and FR-11 map to Urgent Escalation Control, Review Workspace, and the human-authority gate. FR-10 and FR-12 map to Report Store, Audit Log, and Review Workspace.
 
@@ -241,7 +241,7 @@ AI-Assisted Development and Validation Record
 
 For this report, GenAI was used to organize the Assignment 1 baseline into candidate component boundaries, information structures, interface responsibilities, controls, validation questions, and implementation order. The final decisions were limited by the Assignment 1 evidence and the stated prototype scope. The report does not claim interviews, live campus data, current storage capacity, or official approval of the proposed workflow. Those items remain discovery or validation work for the Final Project.
 
-9. How the System Works
+8. How the System Works
 
 The workflow begins when a student requests policy guidance or submits a sample e-bike or e-scooter concern. Student Guidance and Intake collects the device type, location, concern, description, optional identifying details, and evidence. The Report and Evidence Store saves the original report before any candidate processing occurs.
 
@@ -251,7 +251,7 @@ The Review and Routing Workspace shows the original report and candidate togethe
 
 The resulting vertical slice is: intake → saved report → candidate assistance → human review → approved route or manual follow-up → status and audit history.
 
-10. Final Project Vertical Slice
+9. Final Project Vertical Slice
 
 The implemented prototype is intentionally bounded to one end-to-end workflow. A sample student submits an e-bike or e-scooter concern with a location and description. The report is saved before candidate processing. Bounded assistance proposes a category, missing-information list, urgency indicator, and draft summary. The candidate remains labeled as pending human review. An authorized reviewer then approves or corrects the category and commits a destination. The report preserves the original candidate, human decision, status, and audit events.
 

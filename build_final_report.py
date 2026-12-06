@@ -140,9 +140,9 @@ while idx < len(lines):
         title=(m.group(1)+' '+m.group(2)).strip()
         story.append(p(title,'H1x'))
         idx+=1
-        if title.startswith('3. Scenario Reference Diagram'):
+        if title.startswith('2. Scenario Reference Diagram'):
             story.append(ArchitectureDiagram('scenario')); story.append(p('Figure 1. Scenario reference workflow showing trigger, sources, candidate processing, human review, routing, and outcome.', 'Caption'))
-        if title.startswith('6. Solution Architecture Diagram'):
+        if title.startswith('5. Solution Architecture Diagram'):
             story.append(ArchitectureDiagram('architecture')); story.append(p('Figure 2. Reference solution architecture for the bounded prototype.', 'Caption'))
         continue
     # convert labels / subheads
