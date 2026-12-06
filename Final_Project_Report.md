@@ -12,7 +12,7 @@ FAU students use personal electric mobility devices between residence halls, cla
 
 Current workflow and problem trigger
 
-The current workflow is fragmented from the student’s point of view. A student searches for rules, chooses a storage location without always knowing whether it is approved or covered, and later decides which office to contact when something goes wrong. The problem trigger may be a theft, physical or water damage, unsafe charging concern, blocked access, improper parking, or a storage location that is full or unavailable. The student may submit incomplete information and may not know which office owns the next action.
+A student searches for rules, chooses a storage location without always knowing whether it is approved or covered, and later decides which office to contact when something goes wrong. The problem trigger may be a theft, physical or water damage, unsafe charging concern, blocked access, improper parking, or a storage location that is full or unavailable. The student may submit incomplete information and may not know which office owns the next action.
 
 The proposed workflow begins with either a policy-guidance request or a report. The system records the student’s information, preserves attached evidence, and shows source references for guidance. AI prepares a candidate classification and summary. A human reviewer checks the candidate, corrects it when needed, chooses the appropriate queue, and records the next action. Urgent or ambiguous concerns receive an escalation flag and official contact guidance instead of an automated decision.
 
