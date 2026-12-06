@@ -188,8 +188,6 @@ while idx < len(lines):
         buf.append(nxt); idx+=1
     story.append(p(' '.join(buf)))
 
-# source note
-story.append(Spacer(1,6)); story.append(p('Source note: The report is based on the Assignment 2 instructions supplied by the student and the extracted Assignment 1 PDF. The separately named canonical-architecture guide and grading-criteria document were not included in the supplied files, so the report maps directly to the requirements visible in the assignment brief and identifies the selected architecture, alternatives, controls, and validation evidence explicitly.', 'Smallx'))
 
 doc=ReportDoc(str(OUT)); doc.build(story)
 print(OUT)
