@@ -2,10 +2,6 @@ CEN4010 — Assignment 2: Solution Architecture and Design
 EV Policies
 Author: Nas Reid (nreid2016@fau.edu)
 
-GitHub repository: Pending publication. The verified local repository is `/Users/nas/CEN4010 - Principles of Software Engineering/EVPolicies_FinalProject`.
-
-Running prototype: No public deployment is currently claimed. Run `python3 app.py` from the repository root for the verified local demonstration. Run `python3 -m unittest discover -s tests -v` for validation.
-
 1. Executive Summary
 
 FAU students who use electric bicycles, electric scooters, electric unicycles, and similar devices need a clearer way to find permitted storage guidance and report theft, damage, unsafe charging concerns, blocked access, and unavailable storage. Assignment 1 identified the problem from a student-news report about outdoor-storage concerns and from the way responsibility is split among Housing and Residential Education, Parking and Transportation, Facilities, Campus Police, Accessibility, and Campus Safety.
