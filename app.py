@@ -24,6 +24,17 @@ def main():
     ReviewService().review(report, reviewer="sample-reviewer", approved_category="unavailable storage")
     show(report)
     print(f"Destination: {report.review['destination']}")
+    print("\n--- Exception path: urgent charging concern ---")
+    urgent = submit_report(
+        device_type="e-bike",
+        location="Sample charging area",
+        concern="unsafe charging",
+        description="The battery became hot and produced smoke.",
+    )
+    run_candidate_processing(urgent)
+    show(urgent)
+    print("No route was committed; the urgent indicator requires human safety handling.")
+
     print("\nBoundary: this prototype does not contact police, certify battery safety, or guarantee storage capacity.")
 
 

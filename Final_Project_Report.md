@@ -226,7 +226,7 @@ Implementation followed a vertical-slice order: define sample report and audit s
 
 8.3 Validation Evidence
 
-The verified local commands are `python3 -m unittest discover -s tests -v` and `python3 app.py`. The test suite contains four passing tests covering human review before routing, preservation of an original candidate after correction, urgent charging review, and the absence of an automatic route before candidate processing. The demonstration shows a sample storage report moving from saved intake to candidate output, human review, approved routing, and audit history. It also displays the explicit boundaries against police contact, battery certification, and storage-capacity guarantees.
+The verified local commands are `python3 -m unittest discover -s tests -v` and `python3 app.py`. The test suite contains four passing tests covering human review before routing, preservation of an original candidate after correction, urgent charging review, and the absence of an automatic route before candidate processing. The demonstration shows a sample storage report moving from saved intake to candidate output, human review, approved routing, and audit history. It then shows an urgent charging report receiving an urgent human-review flag without a committed route. It also displays the explicit boundaries against police contact, battery certification, and storage-capacity guarantees.
 
 8.4 Validation priorities and evidence
 

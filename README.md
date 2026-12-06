@@ -9,7 +9,7 @@ Running prototype link: no public deployment; run the reproducible local demonst
 
 - Solution Design Report: `Final_Project_Report.pdf` and editable `Final_Project_Report.md`
 - Source repository: this project directory, with implementation, tests, documentation, license, and contribution guidance
-- Running prototype: `python3 app.py`, with a normal storage path and human-review boundary demonstrated in the terminal
+- Running prototype: `python3 app.py`, with a normal storage path, a human-approved route, and an urgent charging exception path demonstrated in the terminal
 
 ## Purpose
 
