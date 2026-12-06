@@ -1,0 +1,16 @@
+flowchart LR
+    Student[Student / sample input] --> Intake[Guidance and intake]
+    Intake --> Store[(Report and evidence store)]
+    Store --> Candidate[Bounded candidate assistance]
+    Candidate --> Review{Authorized human review}
+    Review -->|correct / approve| Route[Approved destination and status]
+    Review -->|reject / needs information| Manual[Manual follow-up]
+    Candidate -. candidate only .-> Audit[(Append-only audit history)]
+    Review --> Audit
+    Urgent[Smoke, fire, crime, blocked access] --> Escalation[Urgent human-review control]
+    Escalation --> Review
+    Source[Official source registry] --> Intake
+    classDef ai fill:#e7eef8,stroke:#245b8f;
+    class Candidate ai;
+    classDef human fill:#dff0e6,stroke:#4b8b61;
+    class Review,Escalation human;
