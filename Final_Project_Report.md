@@ -2,6 +2,10 @@ CEN4010 — Assignment 2: Solution Architecture and Design
 EV Policies
 Author: Nas Reid (nreid2016@fau.edu)
 
+GitHub repository: Pending publication. The verified local repository is `/Users/nas/CEN4010 - Principles of Software Engineering/EVPolicies_FinalProject`.
+
+Running prototype: No public deployment is currently claimed. Run `python3 app.py` from the repository root for the verified local demonstration. Run `python3 -m unittest discover -s tests -v` for validation.
+
 1. Executive Summary
 
 FAU students who use electric bicycles, electric scooters, electric unicycles, and similar devices need a clearer way to find permitted storage guidance and report theft, damage, unsafe charging concerns, blocked access, and unavailable storage. Assignment 1 identified the problem from a student-news report about outdoor-storage concerns and from the way responsibility is split among Housing and Residential Education, Parking and Transportation, Facilities, Campus Police, Accessibility, and Campus Safety.
@@ -58,7 +62,9 @@ A student or policy question starts the workflow. The system uses official polic
 
 The control boundary is intentional: AI proposes; authorized people decide. The workflow does not automatically contact police, certify a battery as safe, identify a suspect, approve a policy exception, or promise that storage capacity is available.
 
-4. Functional Requirements and Validation Questions
+4. Requirement Analysis
+
+4.1 Functional Requirements and Validation Questions
 
 FR-01 — The system shall let a student select a device type, enter a campus or residence-hall location, describe the concern, and submit a report.
 Validation: Can a student create a complete sample report for an e-bike, e-scooter, or electric unicycle?
@@ -214,7 +220,15 @@ A fully autonomous agent was rejected because it would make it too easy for an u
 9. Test the vertical slice with storage, theft, unsafe charging, and blocked-access examples.
 10. Document limitations and prepare a demonstration that shows both a normal report and a rejected or corrected AI candidate.
 
-8.2 Validation priorities and evidence
+8.2 Implementation Process
+
+Implementation followed a vertical-slice order: define sample report and audit structures; build intake and persistence; add bounded candidate assistance; add the human review and routing gate; add urgent flags and prohibited-action boundaries; write tests for normal and exception paths; then document setup, limitations, and evidence. The implementation uses deterministic sample logic so the behavior is inspectable and reproducible without an external model or secret credential.
+
+8.3 Validation Evidence
+
+The verified local commands are `python3 -m unittest discover -s tests -v` and `python3 app.py`. The test suite contains four passing tests covering human review before routing, preservation of an original candidate after correction, urgent charging review, and the absence of an automatic route before candidate processing. The demonstration shows a sample storage report moving from saved intake to candidate output, human review, approved routing, and audit history. It also displays the explicit boundaries against police contact, battery certification, and storage-capacity guarantees.
+
+8.4 Validation priorities and evidence
 
 The first priority is the human-review control: a candidate must not become an official route without reviewer action. The next priorities are preservation of the original report, correct handling of missing information, urgent escalation without automated conclusions, source traceability, and failure recovery. Evidence should include screenshots or logs of sample submissions, candidate output, reviewer correction, status transitions, audit history, negative tests for prohibited actions, and a source-verification example.
 

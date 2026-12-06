@@ -2,6 +2,15 @@
 
 CEN4010 Final Project — bounded Case and Workflow Intelligence prototype for FAU e-bike and e-scooter concerns.
 
+Repository link: pending GitHub publication; this local repository is the verified source package.
+Running prototype link: no public deployment; run the reproducible local demonstration below.
+
+## Deliverables
+
+- Solution Design Report: `Final_Project_Report.pdf` and editable `Final_Project_Report.md`
+- Source repository: this project directory, with implementation, tests, documentation, license, and contribution guidance
+- Running prototype: `python3 app.py`, with a normal storage path and human-review boundary demonstrated in the terminal
+
 ## Purpose
 
 This prototype demonstrates one reviewable vertical slice: a student submits a sample report, bounded assistance proposes a category and missing information, and an authorized human reviewer approves or corrects the destination. The system preserves the candidate and the review decision in an audit history.
