@@ -165,9 +165,9 @@ while idx < len(lines):
         t=Table(data,colWidths=[.62*inch,2.37*inch,1.75*inch,1.65*inch],repeatRows=1)
         t.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),NAVY),('VALIGN',(0,0),(-1,-1),'TOP'),('GRID',(0,0),(-1,-1),.3,colors.HexColor('#B7C7D2')),('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,PALE]),('LEFTPADDING',(0,0),(-1,-1),4),('RIGHTPADDING',(0,0),(-1,-1),4),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]))
         story.append(t); story.append(Spacer(1,8)); continue
-    if line.startswith('NFR-'):
+    if re.match(r'^NFR-\d+\s+—', line):
         nfr=[]
-        while idx<len(lines) and lines[idx].strip().startswith('NFR-'):
+        while idx<len(lines) and re.match(r'^NFR-\d+\s+—', lines[idx].strip()):
             a=lines[idx].strip(); idx+=1
             parts=a.split(' — ',1); rid=parts[0]; rest=parts[1] if len(parts)>1 else ''
             cat, sep, req=rest.partition(': ')
