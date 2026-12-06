@@ -158,15 +158,13 @@ Urgent Escalation Control looks for fire, smoke, immediate danger, blocked acces
 
 Information structures
 
-Report: report_id, submitter_id or sample user ID, device_type, make, model, color, serial_number_or_unknown, distinguishing_marks, location, concern_category, description, attachment_ids, source_reference_ids, created_at, current_status, assigned_queue, next_action, and consent/data-use state.
+- Report — stores the original student concern, device, location, evidence, source references, and status.
+- AI candidate — stores unverified category, extracted details, missing information, urgency flag, and draft summary.
+- Review decision — records the human reviewer’s approval, correction, rejection, destination, reason, and next action.
+- Source reference — records official guidance, publisher, URL, location, verification state, and review date.
+- Audit event — records who changed what, when it changed, why it changed, and the previous and new values.
 
-AI candidate: candidate_id, report_id, candidate_category, extracted_fields, missing_information, urgency_flag, draft_summary, model_version, prompt_version, input_reference, created_at, and candidate_status.
-
-Review decision: decision_id, report_id, candidate_id, reviewer_id, decision_type, corrected_values, destination, reason, next_action, created_at, and resulting_status.
-
-Source reference: source_id, title, URL, publisher, topic, applicable location, verification_state, effective_date if known, last_checked, and notes.
-
-Audit event: event_id, report_id, actor_type, actor_id, event_type, prior_value, new_value, source_reference, explanation, and timestamp.
+These structures keep AI suggestions separate from verified facts, preserve human authority, support source traceability, and make the workflow auditable without exposing unnecessary personal information.
 
 Processing rules and control logic
 
