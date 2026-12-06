@@ -243,7 +243,17 @@ AI-Assisted Development and Validation Record
 
 For this report, GenAI was used to organize the Assignment 1 baseline into candidate component boundaries, information structures, interface responsibilities, controls, validation questions, and implementation order. The final decisions were limited by the Assignment 1 evidence and the stated prototype scope. The report does not claim interviews, live campus data, current storage capacity, or official approval of the proposed workflow. Those items remain discovery or validation work for the Final Project.
 
-9. Final Project Vertical Slice
+9. How the System Works
+
+The workflow begins when a student requests policy guidance or submits a sample e-bike or e-scooter concern. Student Guidance and Intake collects the device type, location, concern, description, optional identifying details, and evidence. The Report and Evidence Store saves the original report before any candidate processing occurs.
+
+The bounded assistance service then proposes a category, extracts relevant details, identifies missing information, flags possible urgency, and drafts a staff summary. This output is labeled as a candidate. It cannot route the report, contact police, certify a battery, identify a suspect, approve an exception, or close the report.
+
+The Review and Routing Workspace shows the original report and candidate together. An authorized human reviewer can accept, correct, reject, or defer the candidate, request more information, choose the appropriate destination, and record the reason. Only after this review does the system commit a route and status update. The Audit Log preserves the candidate, reviewer decision, status changes, source references, and timestamps. Urgent indicators go to human escalation rather than an automated safety or legal conclusion.
+
+The resulting vertical slice is: intake → saved report → candidate assistance → human review → approved route or manual follow-up → status and audit history.
+
+10. Final Project Vertical Slice
 
 The implemented prototype is intentionally bounded to one end-to-end workflow. A sample student submits an e-bike or e-scooter concern with a location and description. The report is saved before candidate processing. Bounded assistance proposes a category, missing-information list, urgency indicator, and draft summary. The candidate remains labeled as pending human review. An authorized reviewer then approves or corrects the category and commits a destination. The report preserves the original candidate, human decision, status, and audit events.
 
