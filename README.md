@@ -30,7 +30,7 @@ This prototype demonstrates one reviewable vertical slice: a student submits a s
 The prototype uses Python 3 and the standard library; no third-party package is required to run the application or tests. From a fresh clone:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/nreid2016/EVPolicies_FinalProject.git
 cd EVPolicies_FinalProject
 python3 --version
 ```
