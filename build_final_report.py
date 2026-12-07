@@ -125,7 +125,7 @@ text=SRC.read_text()
 lines=text.splitlines()
 story=[]
 # title page
-story += [Spacer(1,.35*inch), p('CEN4010 — Final Project', 'ReportTitle'), p('Solution Architecture and Design', 'ReportTitle'), p('EV Policies', 'ReportTitle'), Spacer(1,.08*inch), p('Nas Reid (nreid2016@fau.edu)', 'Subtitle'), p('Florida Atlantic University — Principles of Software Engineering', 'Subtitle'), Spacer(1,.3*inch)]
+story += [Spacer(1,.35*inch), p('CEN4010 — Final Project', 'ReportTitle'), p('Solution Architecture and Design', 'ReportTitle'), p('EV Policies', 'ReportTitle'), Spacer(1,.08*inch), p('Nas Reid (nreid2016@fau.edu)', 'Subtitle'), p('Florida Atlantic University — Principles of Software Engineering', 'Subtitle'), p('Repository: https://github.com/nreid2016/EVPolicies_FinalProject', 'Subtitle'), Spacer(1,.3*inch)]
 story.append(Spacer(1,.12*inch))
 story.append(PageBreak())
 
@@ -133,7 +133,7 @@ story.append(PageBreak())
 idx=0
 while idx < len(lines):
     line=lines[idx].strip()
-    if not line or line.startswith('CEN4010 — Assignment 2') or line in ['EV Policies','Author: Nas Reid (nreid2016@fau.edu)']:
+    if not line or line.startswith('CEN4010 — Assignment 2') or line in ['EV Policies','Author: Nas Reid (nreid2016@fau.edu)','Repository: https://github.com/nreid2016/EVPolicies_FinalProject']:
         idx+=1; continue
     m=re.match(r'^(\d+\.(?:\d+)?|AI-Assisted Development and Validation Record|Sources)\s*(.*)$', line)
     if m:
