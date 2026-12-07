@@ -1,6 +1,8 @@
 __pycache__/
 *.py[cod]
 EVPolicies_FinalProject.zip
+Final_Project_Outtakes.md
+Final_Project_Outtakes.pdf
 .pytest_cache/
 .DS_Store
 .env
