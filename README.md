@@ -2,7 +2,7 @@
 
 CEN4010 Final Project — bounded Case and Workflow Intelligence prototype for FAU e-bike and e-scooter concerns.
 
-Repository link: pending GitHub publication; this local repository is the verified source package.
+Repository link: https://github.com/nreid2016/EVPolicies_FinalProject
 Running prototype link: no public deployment; run the reproducible local demonstration below.
 
 ## Deliverables
